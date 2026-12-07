@@ -12,7 +12,7 @@ New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 Copy-Item -LiteralPath $app -Destination $OutputDirectory -Force
 Get-ChildItem -LiteralPath $AppDirectory -Filter '*.dll' | Copy-Item -Destination $OutputDirectory -Force
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$checks=@('AxisResizeMathChecks','SettingsConsistencyChecks','GlassControlsChecks','TemperatureColorChecks','ResponsiveStripChecks')
+$checks=@('AxisResizeMathChecks','SettingsConsistencyChecks','GlassControlsChecks','TemperatureColorChecks','ResponsiveStripChecks','RuntimeDataRetentionChecks')
 $results=@()
 foreach($name in $checks){
  $exe=Join-Path $OutputDirectory ($name+'.exe')

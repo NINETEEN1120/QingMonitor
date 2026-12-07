@@ -44,7 +44,7 @@ pwsh -File ./源码/build-setup.ps1 -AppDirectory ./artifacts/app -OutputDirecto
 
 ## 配置与隐私
 
-常规配置位于 `%LOCALAPPDATA%\QingMonitor`。可在程序旁放置仅含绝对目录路径的 `QingMonitor.data-path` 改用指定目录。这个标记、个人配置、日志、传感器清单和本地测试结果不进入仓库或发布包。
+常规配置位于 `%LOCALAPPDATA%\QingMonitor`。可在程序旁放置仅含绝对目录路径或相对于程序目录的路径的 `QingMonitor.data-path` 改用指定目录。例如标记内容为 `运行数据` 时，数据跟随程序目录移动。安装后的数据目录应独立于开发检出。启动后每小时清理超过七天的运行日志记录、传感器清单及未完成配置保存的临时文件，`settings.json` 长期保留。这个标记、个人配置、日志、传感器清单和本地测试结果不进入仓库或发布包。
 
 ## 依赖与发布
 

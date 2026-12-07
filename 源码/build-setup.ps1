@@ -20,7 +20,7 @@ $payloadHash=(Get-FileHash -LiteralPath $zip).Hash
 $info=Join-Path $stage 'PackageInfo.cs'
 [IO.File]::WriteAllText($info,('namespace QingMonitorSetup { internal static class PackageInfo { internal const string PayloadHash="'+$payloadHash+'"; } }'))
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$output=Join-Path $OutputDirectory '我在监控你的电脑-0.1.11-离线安装包.exe'
+$output=Join-Path $OutputDirectory '我在监控你的电脑-0.1.12-离线安装包.exe'
 & $compiler /nologo /optimize+ /platform:x64 /target:winexe "/out:$output" "/win32manifest:$PSScriptRoot\Installer\setup.manifest" "/win32icon:$PSScriptRoot\Assets\QingMonitor.ico" "/resource:$PSScriptRoot\Assets\QingMonitor.ico,QingMonitor.Icon" "/resource:$zip,QingMonitor.Payload" /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.ServiceProcess.dll /r:Microsoft.CSharp.dll (Join-Path $PSScriptRoot 'Installer\InstallerCore.cs') (Join-Path $PSScriptRoot 'Installer\SetupProgram.cs') $info
 if($LASTEXITCODE -ne 0){throw '离线安装包编译失败'}
 [pscustomobject]@{Path=$output;Bytes=(Get-Item -LiteralPath $output).Length;SHA256=(Get-FileHash -LiteralPath $output).Hash;PayloadSHA256=$payloadHash;PawnIOSHA256=$expectedDriver;DriverBundled=$true;RequiresNetwork=$false;CompiledAt=(Get-Date).ToString('O')} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $OutputDirectory '安装包构建.json') -Encoding utf8

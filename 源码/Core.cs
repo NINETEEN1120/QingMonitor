@@ -49,7 +49,10 @@ namespace QingMonitor {
             string fallback=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"QingMonitor");
             try {
                 string marker=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"QingMonitor.data-path");
-                if(File.Exists(marker)){string configured=File.ReadAllText(marker).Trim();if(Path.IsPathRooted(configured))return Path.GetFullPath(configured);}
+                if(File.Exists(marker)) {
+                    string configured=File.ReadAllText(marker).Trim();
+                    if(configured.Length>0)return Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,configured));
+                }
             }catch{}
             return fallback;
         }

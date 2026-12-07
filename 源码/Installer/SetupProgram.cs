@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 [assembly:AssemblyTitle("我在监控你的电脑 · 安装")]
 [assembly:AssemblyProduct("我在监控你的电脑")]
-[assembly:AssemblyVersion("0.1.11.0")]
-[assembly:AssemblyFileVersion("0.1.11.0")]
+[assembly:AssemblyVersion("0.1.12.0")]
+[assembly:AssemblyFileVersion("0.1.12.0")]
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 namespace QingMonitorSetup {
     internal sealed class SetupForm : Form {
@@ -25,7 +25,7 @@ namespace QingMonitorSetup {
             using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("QingMonitor.Icon"))Icon=new Icon(stream,32,32);
             var picture=new PictureBox{Location=new Point(22,22),Size=new Size(58,58),SizeMode=PictureBoxSizeMode.CenterImage,Image=Icon.ToBitmap()};Controls.Add(picture);
             Controls.Add(new Label{Text=InstallerCore.ProductName,Location=new Point(92,25),Size=new Size(430,30),Font=new Font(Font.FontFamily,15,FontStyle.Bold)});
-            Controls.Add(new Label{Text="0.1.11 · 轻量性能与温度悬浮窗",Location=new Point(94,61),AutoSize=true});
+            Controls.Add(new Label{Text="0.1.12 · 轻量性能与温度悬浮窗",Location=new Point(94,61),AutoSize=true});
             Controls.Add(new Label{Text="安装位置",Location=new Point(24,107),AutoSize=true});folder.SetBounds(24,132,426,28);
             folder.Text=Directory.Exists(@"D:\")?@"D:\插件\性能悬浮窗":Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),InstallerCore.ProductName);Controls.Add(folder);
             browse.Text="浏览…";browse.SetBounds(461,129,85,31);browse.Click+=delegate{using(var dialog=new FolderBrowserDialog{Description="选择程序专用文件夹",SelectedPath=folder.Text})if(dialog.ShowDialog(this)==DialogResult.OK)folder.Text=dialog.SelectedPath;};Controls.Add(browse);

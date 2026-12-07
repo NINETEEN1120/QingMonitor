@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("我在监控你的电脑")]
 [assembly:AssemblyProduct("我在监控你的电脑")]
 [assembly:AssemblyDescription("轻量性能与温度悬浮窗")]
-[assembly:AssemblyVersion("0.1.11.0")]
-[assembly:AssemblyFileVersion("0.1.11.0")]
+[assembly:AssemblyVersion("0.1.12.0")]
+[assembly:AssemblyFileVersion("0.1.12.0")]
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8",FrameworkDisplayName=".NET Framework 4.8")]
 namespace QingMonitor {
  internal static class Program {
@@ -25,7 +25,10 @@ namespace QingMonitor {
     bool owned=false;try{owned=mutex.WaitOne(Array.IndexOf(args,"--wait-instance")>=0?15000:0);}catch(AbandonedMutexException){owned=true;}
     if(!owned){signal.Set();return;}
     try {
-     using(var overlay=new Overlay(settings,diag))using(var showTimer=new System.Windows.Forms.Timer{Interval=1000}){
+     RuntimeDataRetention.Clean(Settings.DataDirectory,DateTimeOffset.UtcNow);
+     using(var overlay=new Overlay(settings,diag))using(var showTimer=new System.Windows.Forms.Timer{Interval=1000})
+     using(var cleanupTimer=new System.Windows.Forms.Timer{Interval=60*60*1000}){
+      cleanupTimer.Tick+=delegate{RuntimeDataRetention.Clean(Settings.DataDirectory,DateTimeOffset.UtcNow);};cleanupTimer.Start();
       showTimer.Tick+=delegate{if(signal.WaitOne(0))overlay.Restore();};showTimer.Start();
       Application.ThreadException+=delegate(object sender,ThreadExceptionEventArgs e){Log(e.Exception);MessageBox.Show("遇到异常："+e.Exception.Message+"\n错误已保存在本地配置目录。",ProductName);};
       Application.Run(overlay);
